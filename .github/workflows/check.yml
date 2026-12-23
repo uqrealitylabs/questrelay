@@ -60,6 +60,12 @@ jobs:
           bash tools/scripts/changes.test.sh
           cp tools/config/.env.example .env
           docker compose -f tools/config/compose.yaml --project-directory . config --quiet
+          cp tools/config/.env.offline.example .env.offline
+          sed -i 's/^QUESTRELAY_LAN_IP=.*/QUESTRELAY_LAN_IP=192.168.1.50/' .env.offline
+          for name in QUESTRELAY_PUBLISH_KEY QUESTRELAY_VIEW_KEY QUESTRELAY_ADMIN_KEY; do
+            sed -i "s/^${name}=.*/${name}=$(openssl rand -hex 32)/" .env.offline
+          done
+          docker compose -f tools/config/compose.offline.yaml --project-directory . --env-file .env.offline config --quiet
 
   backend:
     needs: detect

@@ -51,6 +51,8 @@ docker compose -f tools/config/compose.yaml --project-directory . up -d --build 
 
 For a non-Docker installation, build the web app with Node.js and the relay with Rust, serve `frontend/dist` using [`tools/config/Caddyfile`](../tools/config/Caddyfile), and run the relay under an unprivileged account with a writable state directory
 
+For a no-internet LAN test using only a laptop, router and Quest, use the local offline stack in [Test offline on a LAN](OFFLINE.md) instead
+
 </details>
 
 ## Before relying on it

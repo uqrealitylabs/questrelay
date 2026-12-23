@@ -1,0 +1,43 @@
+name: questrelay-offline
+
+services:
+  relay:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      QUESTRELAY_SIGNAL_HOST: 0.0.0.0
+      QUESTRELAY_RTC_LISTEN_IP: 0.0.0.0
+      QUESTRELAY_RTC_ANNOUNCED_ADDRESS: ${QUESTRELAY_LAN_IP:?Set QUESTRELAY_LAN_IP or run tools/scripts/offline.mjs up}
+      QUESTRELAY_PUBLISH_KEY: ${QUESTRELAY_PUBLISH_KEY:?Run tools/scripts/offline.mjs up to create .env.offline}
+      QUESTRELAY_VIEW_KEY: ${QUESTRELAY_VIEW_KEY:?Run tools/scripts/offline.mjs up to create .env.offline}
+      QUESTRELAY_ADMIN_KEY: ${QUESTRELAY_ADMIN_KEY:?Run tools/scripts/offline.mjs up to create .env.offline}
+      QUESTRELAY_EGRESS_BUDGET_MBPS: ${QUESTRELAY_EGRESS_BUDGET_MBPS:-200}
+      QUESTRELAY_MAX_HEADSETS: ${QUESTRELAY_MAX_HEADSETS:-8}
+      QUESTRELAY_MAX_VIEWERS: ${QUESTRELAY_MAX_VIEWERS:-64}
+      QUESTRELAY_STATE_PATH: /var/lib/questrelay/site.json
+    volumes:
+      - relay_data:/var/lib/questrelay
+    ports:
+      - "8788:8788"
+      - "44444:44444/udp"
+      - "44444:44444/tcp"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        CADDYFILE: tools/config/Caddyfile.offline
+    environment:
+      QUESTRELAY_UPSTREAM: relay:8788
+    ports:
+      - "${QUESTRELAY_HTTP_PORT:-8080}:8080"
+    depends_on:
+      relay:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  relay_data:

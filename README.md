@@ -30,6 +30,8 @@ npm run dev:server
 
 Keep those printed keys private. In a second terminal, run `npm run dev:web` and open the address Vite prints. Sign in at `/admin` with the admin key, then make the room public by link or set a private access code. New rooms start private
 
+To test without the internet on a laptop, router and Quest, use the offline local Compose stack in [Test offline on a LAN](docs/OFFLINE.md)
+
 <details>
 <summary>Connect a Quest for a USB development test</summary>
 
@@ -41,7 +43,7 @@ adb install -r quest/app/app/build/outputs/apk/debug/app-debug.apk
 adb reverse tcp:8788 tcp:8788
 ```
 
-In the debug app, set the relay URL to `ws://127.0.0.1:8788/ws/relay` and enter the publisher key printed earlier. Start sharing and approve the Quest's capture prompts. A normal user install will need a signed app distributed through a supported [Meta release channel](https://developers.meta.com/horizon/resources/publish-release-channels/); the USB route is for development
+In the debug app, set the relay URL to `ws://127.0.0.1:8788/ws/relay` (or `ws://<laptop-lan-ip>:8788/ws/relay` on a local network) and enter the publisher key printed earlier. Start sharing and approve the Quest's capture prompts. A normal user install will need a signed app distributed through a supported [Meta release channel](https://developers.meta.com/horizon/resources/publish-release-channels/); the USB route is for development
 
 </details>
 

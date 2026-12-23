@@ -11,5 +11,6 @@ COPY tools/config/tsconfig.base.json tools/config/tsconfig.base.json
 RUN npm run build -w @questrelay/shared && npm run build -w @questrelay/web
 
 FROM caddy:2-alpine
-COPY tools/config/Caddyfile /etc/caddy/Caddyfile
+ARG CADDYFILE=tools/config/Caddyfile
+COPY ${CADDYFILE} /etc/caddy/Caddyfile
 COPY --from=build /src/frontend/dist /srv

@@ -343,11 +343,13 @@ public final class MainActivity extends Activity {
             URI parsed = new URI(address);
             boolean secure = "wss".equals(parsed.getScheme());
             boolean localDebug = BuildConfig.DEBUG && "ws".equals(parsed.getScheme())
-                    && ("127.0.0.1".equals(parsed.getHost()) || "localhost".equals(parsed.getHost()));
+                    && RelayAddress.isLocalRelayHost(parsed.getHost());
             if ((!secure && !localDebug) || parsed.getHost() == null
                     || !"/ws/relay".equals(parsed.getPath()) || parsed.getUserInfo() != null
                     || parsed.getRawQuery() != null || parsed.getRawFragment() != null) {
-                settingsMessage.setText("Use a WSS relay URL ending in /ws/relay");
+                settingsMessage.setText(BuildConfig.DEBUG
+                        ? "Use a WSS relay URL, or ws:// with localhost or a LAN IP, ending in /ws/relay"
+                        : "Use a WSS relay URL ending in /ws/relay");
                 return false;
             }
         } catch (Exception error) {

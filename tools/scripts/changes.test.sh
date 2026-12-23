@@ -19,7 +19,11 @@ expect true false false false false false frontend/src/main.tsx
 expect false true false false false false backend/src/main.rs
 expect false false true false false false quest/app/app/build.gradle
 expect false false false true false false tools/scripts/deploy.sh
+expect false false false true false false tools/scripts/offline.mjs
 expect false false false true false false tools/config/compose.yaml
+expect false false false true false false tools/config/compose.offline.yaml
+expect false false false true false false tools/config/Caddyfile.offline
+expect false false false true false false tools/config/.env.offline.example
 expect true false false false false false tools/config/tsconfig.base.json
 expect true true false false true true package-lock.json backend/Cargo.lock
 expect true true true true true true .github/workflows/check.yml
