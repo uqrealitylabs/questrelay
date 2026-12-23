@@ -236,7 +236,7 @@ export function AudiencePage() {
   const active = feeds.filter((feed) => feed.video || feed.audio);
   const waiting = [...new Set([...pinned, ...(room?.headsetId ? [room.headsetId] : [])])];
   const visible = [...active, ...waiting.filter((feedId) => !active.some((feed) => feed.headsetId === feedId))
-    .map((headsetId) => ({ headsetId, video: null, audio: null }))].sort((left, right) => {
+    .map((headsetId): Feed => ({ headsetId, video: null, audio: null }))].sort((left, right) => {
       const leftPin = pinned.indexOf(left.headsetId);
       const rightPin = pinned.indexOf(right.headsetId);
       if (leftPin !== -1 || rightPin !== -1) return (leftPin === -1 ? 999 : leftPin) - (rightPin === -1 ? 999 : rightPin);
